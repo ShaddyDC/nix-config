@@ -84,7 +84,15 @@ in {
       ];
     };
 
-    herdr.enable = true;
+    herdr = {
+      enable = true;
+      # herdr's settings UI writes to config.toml (theme, onboarding), so merge
+      # the declared keys into it instead of making the file read-only.
+      mutableSettings = true;
+      # Desktop notification (via notify-send) when a background agent finishes
+      # or needs input, alongside the default sounds.
+      settings.ui.toast.delivery = "system";
+    };
 
     zoxide.enable = true;
     broot.enable = true;
