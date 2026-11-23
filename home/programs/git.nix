@@ -95,10 +95,11 @@
         auto-local-bookmark = false;
         private-commits = "blacklist()";
         colocate = true;
-        sign-on-push = true;
       };
 
-      # sign-on-push does nothing without a backend; reuse git's SSH key.
+      # Sign on push (replaces the deprecated git.sign-on-push). It does
+      # nothing without a backend; reuse git's SSH key.
+      revsets.git-sign-on-push = "~signed() & mine()";
       signing = {
         behavior = "drop";
         backend = "ssh";
