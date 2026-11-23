@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -62,6 +63,11 @@
   };
 
   networking.hostName = "framework";
+
+  # TPM access for the agents' SSH key (home/programs/agent-key.nix). The user
+  # services only get the group after the next full login.
+  security.tpm2.enable = true;
+  users.users.space.extraGroups = [config.security.tpm2.tssGroup];
 
   # Secure Boot key management and `sbctl verify`; see boot.lanzaboote below
   environment.systemPackages = [pkgs.sbctl];

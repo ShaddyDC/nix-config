@@ -5,6 +5,7 @@
   ...
 }: {
   imports = [
+    ./agent-key.nix
     ./git.nix
     ./gtk.nix
     ./kitty.nix
