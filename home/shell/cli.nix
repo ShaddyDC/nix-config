@@ -90,8 +90,11 @@ in {
       # the declared keys into it instead of making the file read-only.
       mutableSettings = true;
       # Desktop notification (via notify-send) when a background agent finishes
-      # or needs input, alongside the default sounds.
-      settings.ui.toast.delivery = "system";
+      # or needs input, without herdr's own sound on top.
+      settings.ui = {
+        toast.delivery = "system";
+        sound.enabled = false;
+      };
     };
 
     zoxide.enable = true;
