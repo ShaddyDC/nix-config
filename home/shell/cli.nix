@@ -3,6 +3,11 @@
   lib,
   ...
 }: let
+  brNushell = pkgs.runCommand "br.nushell" {nativeBuildInputs = [pkgs.broot];} ''
+    broot --print-shell-function nushell \
+      | sed -e 's/export def --env main/export def --env br/' \
+            -e '/^ *--help /d' -e '/if \$help /d' > $out
+  '';
   store-path = pkgs.writeScriptBin "store-path" ''
     nix --extra-experimental-features flakes eval -f "<nixpkgs>" --raw "''${1}"
   '';
@@ -98,7 +103,13 @@ in {
     };
 
     zoxide.enable = true;
-    broot.enable = true;
+    broot = {
+      enable = true;
+      # broot's generated nushell function declares `--help`, which nushell
+      # 0.117 rejects as reserved and fails to load config.nu. Source a copy
+      # without that flag until broot fixes it upstream.
+      enableNushellIntegration = false;
+    };
 
     bottom.enable = true;
 
@@ -167,4 +178,6 @@ in {
   #   cdsk = "cd $(SKIM_DEFAULT_COMMAND='${lib.getExe pkgs.fd} --type d' ${lib.getExe pkgs.skim})";
   #   p = "cd ~/repos; cd `${lib.getExe pkgs.skim} -p 'Open project?' --cmd '${lib.getExe pkgs.eza} --oneline --color=never'`";
   # };
+
+  programs.nushell.extraConfig = "source ${brNushell}";
 }

@@ -23,10 +23,12 @@
           --config=%h/.config/rclone/rclone.conf \\
           --vfs-cache-mode writes \\
           --vfs-cache-max-size 100M \\
-          --log-file /tmp/rclone-%i.log \\
+          --log-file /tmp/rclone-gdrive.log \\
           gdrive: %h/mnt/gdrive
       ";
-      ExecStop = "${pkgs.rclone}/bin/rclone -u %h/mnt/%i";
+      # Not a template unit, so %i is empty; and `rclone -u` was never valid,
+      # which left a stale FUSE mount behind on every restart.
+      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/mnt/gdrive";
     };
   };
 }
