@@ -502,11 +502,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1795885009,
-        "narHash": "sha256-vYfGMsDa8O89JZL1nPea3sTnHryWeJb3Q7SDBBv+UrY=",
+        "lastModified": 1796561878,
+        "narHash": "sha256-Sus3MjivjqGWEypS49WfJ4FWOfZkyLXRCcH7Hl2sFa0=",
         "ref": "refs/heads/main",
-        "rev": "ce92f9e0d3acefa308de577a68b82ab8f8d24204",
-        "revCount": 167,
+        "rev": "67e1cb305d401fe574cef629acc008851fca11f0",
+        "revCount": 259,
         "type": "git",
         "url": "ssh://git@github.com/ShaddyDC/toddledo"
       },
