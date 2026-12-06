@@ -1,7 +1,8 @@
 # A second SSH key for coding agents, sealed in the TPM and served without a
 # PIN by ssh-tpm-agent on a socket of its own. Agent sessions push to GitHub
-# and sign jj commits with it, so their work no longer stops when gpg-agent
-# drops the cached passphrase of the personal key (30 min idle, 2 h at most).
+# and sign with it, both in jj and in plain git (commits and tags), so their
+# work no longer stops when gpg-agent drops the cached passphrase of the
+# personal key (30 min idle, 2 h at most).
 # Any process of this user can use the key while the machine runs, but the
 # key cannot be copied off it.
 #
@@ -47,8 +48,9 @@
       | ${pkgs.gnugrep}/bin/grep -qF " $blob"
   '';
 
-  # jj's ssh signing program: ssh-keygen, with the key swapped for the TPM key
-  # in agent sessions. Everywhere else the arguments pass through untouched.
+  # The ssh signing program of jj and git: ssh-keygen, with the key swapped
+  # for the TPM key in agent sessions. Everywhere else the arguments pass
+  # through untouched.
   sshKeygen = pkgs.writeShellScript "agent-tpm-ssh-keygen" ''
     if [ "''${1:-}" = -Y ] && [ "''${2:-}" = sign ] && ${active}; then
       export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/${socket}"
@@ -102,5 +104,7 @@ in {
     };
 
     programs.jujutsu.settings.signing.backends.ssh.program = "${sshKeygen}";
+    # Home Manager writes signing.signer to git's gpg.ssh.program.
+    programs.git.signing.signer = "${sshKeygen}";
   };
 }
