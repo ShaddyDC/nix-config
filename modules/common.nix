@@ -33,6 +33,12 @@ in {
   # Configure console keymap
   console.keyMap = "de";
 
+  # agenix decrypts with every identity that exists. The first is this host's
+  # hybrid post-quantum age key (`age-keygen -pq`, made by hand as root, never
+  # in the store); the SSH host key stays for as long as any secret is still
+  # encrypted to it. A path that does not exist yet is skipped.
+  age.identityPaths = ["/var/lib/agenix/pq.key" "/etc/ssh/ssh_host_ed25519_key"];
+
   networking = {
     # required to connect to Tailscale exit nodes
     firewall.checkReversePath = "loose";
