@@ -467,11 +467,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1792949513,
-        "narHash": "sha256-Z6Tnsxf1JV4ydjjSB8FGR2Z2wekG0/Xt318mH8IInjQ=",
+        "lastModified": 1797173686,
+        "narHash": "sha256-OFn0gXBaE/nD+uTY+fDHKXSxdjg4U4rjXVnYc92Hd60=",
         "ref": "refs/heads/main",
-        "rev": "4958846cf279d104da8f2c394f23db32f4e629eb",
-        "revCount": 24,
+        "rev": "d013209b0f2c526ce9d1e006a7f93880700792a4",
+        "revCount": 25,
         "type": "git",
         "url": "ssh://git@github.com/ShaddyDC/nix-secrets"
       },
