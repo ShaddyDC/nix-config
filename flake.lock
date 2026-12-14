@@ -28,11 +28,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1797019289,
-        "narHash": "sha256-0mSgWK7rosatQQUz+OcnRHe6BK6+/gGQeSYIIYCSoXk=",
+        "lastModified": 1797278489,
+        "narHash": "sha256-rwdtKa+ewtkhwMtvpxj0+sXCGht7COB0IKMbJ7+u92I=",
         "owner": "sadjow",
         "repo": "claude-code-nix",
-        "rev": "7039c3c613906767af5b0cefcb6509451ee4d3f4",
+        "rev": "a4ce9e24917d6ad9e2178d4c094a74214c7c9dd4",
         "type": "github"
       },
       "original": {
@@ -305,11 +305,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796554698,
-        "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
+        "lastModified": 1797180189,
+        "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
         "owner": "Mic92",
         "repo": "nix-index-database",
-        "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
+        "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
         "type": "github"
       },
       "original": {
@@ -502,11 +502,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797175983,
-        "narHash": "sha256-4031Mjp1S01u3Ed7qwQb+x8J/+D9YfaiiG/qiz2B6es=",
+        "lastModified": 1797255720,
+        "narHash": "sha256-pXAiI8JwXlxaHqnPqfDUvO0KsO+Tbzo56dR27w/9/PQ=",
         "ref": "refs/heads/main",
-        "rev": "9b5abaae5f4aa0494554c97e66a3ab75b4ccc98e",
-        "revCount": 563,
+        "rev": "cb354f2a8cd3de1f304b566b945b42722688a993",
+        "revCount": 579,
         "type": "git",
         "url": "ssh://git@github.com/ShaddyDC/toddledo"
       },
